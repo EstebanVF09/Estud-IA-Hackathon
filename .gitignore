@@ -1,0 +1,6 @@
+respaldos/
+evidencias/*.log
+.env
+*.pem
+*.key
+__pycache__/

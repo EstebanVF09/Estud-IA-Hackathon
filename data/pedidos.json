@@ -1,0 +1,11 @@
+{
+  "version_datos": "datos-v1",
+  "pedidos": [
+    {"id": "PED-0001", "estado": "en_ruta",    "zona": "Zona A", "actualizado": "2026-11-20T08:15:00"},
+    {"id": "PED-0002", "estado": "entregado",  "zona": "Zona B", "actualizado": "2026-11-20T09:02:00"},
+    {"id": "PED-0003", "estado": "pendiente",  "zona": "Zona A", "actualizado": "2026-11-20T09:40:00"},
+    {"id": "PED-0004", "estado": "en_ruta",    "zona": "Zona C", "actualizado": "2026-11-20T10:05:00"},
+    {"id": "PED-0005", "estado": "reprogramado","zona": "Zona B", "actualizado": "2026-11-20T10:30:00"},
+    {"id": "PED-0006", "estado": "entregado",  "zona": "Zona C", "actualizado": "2026-11-20T11:12:00"}
+  ]
+}

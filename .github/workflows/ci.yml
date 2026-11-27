@@ -1,0 +1,50 @@
+name: ci
+
+# Pipeline CI del MVP de Nodo Ruta: análisis estático, construcción de la imagen
+# y validación de la configuración. No usa secretos.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analisis-estatico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python (ruff)
+        run: |
+          pip install ruff
+          ruff check app/
+      - name: Scripts (shellcheck)
+        run: shellcheck scripts/*.sh
+      - name: Dockerfile (hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: app/Dockerfile
+
+  construir-y-probar:
+    needs: analisis-estatico
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar Compose
+        run: docker compose config -q
+      - name: Construir imagen
+        run: docker build -t nodo-ruta-app:${{ github.sha }} app/
+      - name: Prueba de humo (/health y /pedidos)
+        run: |
+          docker run -d --name humo -p 8000:8000 \
+            -v "$PWD/data:/data:ro" nodo-ruta-app:${{ github.sha }}
+          for _ in $(seq 1 15); do
+            curl -sf http://localhost:8000/health && break
+            sleep 1
+          done
+          curl -sf http://localhost:8000/pedidos | grep -q '"total": 6'
+          docker rm -f humo
+
+  # Publicación de la imagen y despliegue en ECS: diseño documentado en el README.
+  # Se agregan cuando exista una cuenta educativa sin cobros (ECR + ECS).

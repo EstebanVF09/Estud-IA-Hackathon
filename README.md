@@ -151,3 +151,7 @@ una prueba de carga pequeña.
 | Jhon Smith | Monitoreo | `/metrics`, registros, mejoras de observabilidad |
 | Juan David y Julián | CI y automatización de procesos manuales | `.github/workflows/ci.yml`, `scripts/` |
 | Julián | Automatizar configuraciones manuales de la app | variables de entorno en Compose |
+
+## Scripts para consultar trazabilidad en Grafana
+
+nodoruta_solicitudes_total{job="backend", ruta="/pedidos", codigo="200"}

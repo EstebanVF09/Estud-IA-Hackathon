@@ -20,7 +20,7 @@ jobs:
           pip install ruff
           ruff check app/
       - name: Scripts (shellcheck)
-        run: shellcheck scripts/*.sh
+        run: shellcheck -x -P SCRIPTDIR scripts/*.sh
       - name: Dockerfile (hadolint)
         uses: hadolint/hadolint-action@v3.1.0
         with:
